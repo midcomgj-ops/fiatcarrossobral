@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiat Sobral — Concessionária Autorizada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asfalto:#181613;
+    --asfalto-2:#221e19;
+    --areia:#EFE6CE;
+    --areia-2:#E4D8B4;
+    --creme:#FBF7EC;
+    --vermelho:#C8241E;
+    --vermelho-escuro:#9C1B17;
+    --barro:#B0592E;
+    --tinta:#221D18;
+    --linha: rgba(239,230,206,0.18);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--creme);
+    color:var(--tinta);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.95;
+  }
+  .mono{ font-family:'Space Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  .tag{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tag::before{
+    content:"";
+    width:16px;
+    height:2px;
+    background:var(--vermelho);
+    display:inline-block;
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(24,22,19,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--linha);
+  }
+  header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    color:var(--creme);
+  }
+  .logo .plate{
+    background:var(--vermelho);
+    color:var(--creme);
+    font-family:'Anton',sans-serif;
+    font-size:18px;
+    padding:4px 9px 2px;
+    letter-spacing:0.02em;
+  }
+  .logo .place{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    color:var(--areia-2);
+    text-transform:uppercase;
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:34px;
+  }
+  nav a{
+    color:var(--areia);
+    font-size:14px;
+    font-weight:500;
+    position:relative;
+    padding:4px 0;
+  }
+  nav a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:2px;
+    background:var(--vermelho);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{ width:100%; }
+  .btn-cta{
+    background:var(--vermelho);
+    color:var(--creme);
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    padding:11px 18px;
+    border:1px solid var(--vermelho);
+    transition:background .2s, color .2s;
+  }
+  .btn-cta:hover{ background:transparent; color:var(--vermelho-escuro); border-color:var(--vermelho-escuro)}
+  .nav-links{ display:flex; align-items:center; gap:40px; }
+
+  /* ===== HERO ===== */
+  .hero{
+    background:var(--asfalto);
+    color:var(--creme);
+    position:relative;
+    padding:92px 0 0;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+    padding-bottom:60px;
+  }
+  .hero .eyebrow{ color:var(--areia-2); margin-bottom:22px; }
+  .hero h1{
+    font-size:clamp(46px, 6.4vw, 88px);
+    color:var(--creme);
+  }
+  .hero h1 span{ color:var(--vermelho); }
+  .hero p.lede{
+    margin-top:22px;
+    max-width:460px;
+    font-size:17px;
+    color:var(--areia);
+    line-height:1.55;
+  }
+  .hero-ctas{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn-outline{
+    border:1px solid var(--areia-2);
+    color:var(--creme);
+    padding:14px 22px;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+  }
+  .btn-outline:hover{ border-color:var(--creme); background:rgba(255,255,255,0.06);}
+  .btn-solid{
+    background:var(--vermelho);
+    color:var(--creme);
+    padding:14px 22px;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+  }
+  .btn-solid:hover{ background:var(--vermelho-escuro); }
+
+  .hero-art{ position:relative; }
+  .hero-art svg{ width:100%; height:auto; }
+
+  .plate-strip{
+    margin-top:44px;
+    border-top:1px solid var(--linha);
+    padding-top:18px;
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .plate-strip .item .num{
+    font-family:'Anton',sans-serif;
+    font-size:26px;
+    color:var(--creme);
+  }
+  .plate-strip .item .lbl{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--areia-2);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+
+  /* highway divider */
+  .estrada{
+    height:52px;
+    background:var(--asfalto-2);
+    position:relative;
+    border-top:1px solid var(--linha);
+    overflow:hidden;
+  }
+  .estrada .linha-central{
+    position:absolute;
+    top:50%; left:0;
+    width:200%;
+    height:0;
+    border-top:4px dashed var(--areia-2);
+    opacity:0.5;
+    transform:translateY(-50%);
+    animation:andar 6s linear infinite;
+  }
+  @keyframes andar{
+    from{ transform:translate(0,-50%); }
+    to{ transform:translate(-50%,-50%); }
+  }
+  .estrada .carrinho{
+    position:absolute; top:50%; left:6%;
+    transform:translateY(-50%);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .estrada .linha-central{ animation:none; }
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{ padding:96px 0; }
+  .sec-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:52px;
+    flex-wrap:wrap;
+  }
+  .sec-head h2{ font-size:clamp(32px,4vw,50px); }
+  .sec-head p{
+    max-width:360px;
+    font-size:15px;
+    color:#4a443b;
+    line-height:1.5;
+  }
+
+  /* ===== MODELOS ===== */
+  .modelos{ background:var(--creme); }
+  .grid-modelos{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .ficha{
+    background:var(--areia);
+    border:1px solid #d9cda1;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .ficha:hover{ transform:translateY(-6px); box-shadow:0 18px 30px -18px rgba(24,22,19,0.35); }
+  .ficha-top{
+    padding:22px 22px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+  }
+  .ficha-top .cat{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--barro);
+    background:rgba(176,89,46,0.12);
+    padding:4px 8px;
+  }
+  .ficha-top .sel{
+    width:10px; height:10px; border-radius:50%;
+    border:2px solid var(--tinta);
+  }
+  .ficha h3{
+    font-size:34px;
+    padding:14px 22px 0;
+    color:var(--tinta);
+  }
+  .ficha .car-art{ padding:6px 14px 0; }
+  .ficha .specs{
+    margin-top:auto;
+    border-top:1px dashed #c8bb8b;
+    padding:16px 22px 20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 8px;
+    font-family:'Space Mono',monospace;
+    font-size:11.5px;
+  }
+  .ficha .specs div span{ display:block; }
+  .ficha .specs .k{ color:#7a6f52; text-transform:uppercase; letter-spacing:0.05em; font-size:10px;}
+  .ficha .specs .v{ color:var(--tinta); font-size:13px; margin-top:2px;}
+  .ficha .price-row{
+    background:var(--tinta);
+    color:var(--creme);
+    padding:14px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .ficha .price-row .a-partir{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    color:var(--areia-2);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .ficha .price-row .preco{
+    font-family:'Anton',sans-serif;
+    font-size:22px;
+    color:var(--creme);
+  }
+  .ficha .price-row .preco small{ font-family:'Space Mono',monospace; font-size:11px; color:var(--areia-2); }
+
+  /* ===== DIFERENCIAIS ===== */
+  .diferenciais{ background:var(--asfalto); color:var(--creme); }
+  .diferenciais .sec-head p{ color:var(--areia-2); }
+  .grid-dif{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--linha);
+    border:1px solid var(--linha);
+  }
+  .dif-item{
+    background:var(--asfalto);
+    padding:30px 24px;
+  }
+  .dif-item .idx{
+    font-family:'Space Mono',monospace;
+    color:var(--vermelho);
+    font-size:12px;
+    margin-bottom:20px;
+  }
+  .dif-item h4{
+    font-family:'Anton',sans-serif;
+    font-size:19px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .dif-item p{ font-size:13.5px; color:var(--areia-2); line-height:1.5; }
+
+  /* ===== FINANCIAMENTO ===== */
+  .financiamento{
+    background:var(--vermelho);
+    color:var(--creme);
+  }
+  .financiamento .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .financiamento h2{ font-size:clamp(30px,4vw,46px); }
+  .financiamento ul{ list-style:none; margin-top:24px; display:flex; flex-direction:column; gap:14px;}
+  .financiamento li{
+    font-size:15px;
+    padding-left:26px;
+    position:relative;
+  }
+  .financiamento li::before{
+    content:"";
+    position:absolute; left:0; top:7px;
+    width:14px; height:2px;
+    background:var(--creme);
+  }
+  .fin-card{
+    background:var(--asfalto);
+    padding:36px 30px;
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  .fin-card .tag{ color:var(--areia-2); }
+  .fin-card .tag::before{ background:var(--creme); }
+  .fin-card .big{
+    font-family:'Anton',sans-serif;
+    font-size:52px;
+    margin:14px 0 4px;
+  }
+  .fin-card .obs{ font-size:12px; color:var(--areia-2); font-family:'Space Mono',monospace;}
+  .fin-card form{ margin-top:26px; display:flex; flex-direction:column; gap:10px;}
+  .fin-card input{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.25);
+    color:var(--creme);
+    padding:12px 14px;
+    font-family:'Work Sans',sans-serif;
+    font-size:14px;
+  }
+  .fin-card input::placeholder{ color:#8a8378; }
+  .fin-card button{
+    margin-top:6px;
+    background:var(--vermelho);
+    color:var(--creme);
+    border:none;
+    padding:14px;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .fin-card button:hover{ background:var(--vermelho-escuro); }
+
+  /* ===== DEPOIMENTOS ===== */
+  .depoimentos{ background:var(--creme); }
+  .grid-dep{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .dep-card{
+    background:var(--areia);
+    padding:28px;
+    border-left:3px solid var(--vermelho);
+  }
+  .dep-card p.quote{
+    font-size:15px;
+    line-height:1.6;
+    color:var(--tinta);
+  }
+  .dep-card .quote::before{ content:"“"; color:var(--vermelho); font-family:'Anton',sans-serif; }
+  .dep-card .autor{
+    margin-top:18px;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:#6b6152;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+
+  /* ===== CONTATO ===== */
+  .contato{ background:var(--asfalto-2); color:var(--creme); }
+  .contato .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+  }
+  .contato h2{ font-size:clamp(30px,4vw,46px); }
+  .info-list{ margin-top:26px; display:flex; flex-direction:column; gap:18px; }
+  .info-list .row{ display:flex; gap:16px; }
+  .info-list .k{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--areia-2);
+    width:110px;
+    flex-shrink:0;
+    padding-top:3px;
+  }
+  .info-list .v{ font-size:15.5px; color:var(--creme); }
+  .mapa{
+    border:1px solid var(--linha);
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(239,230,206,0.06) 24px),
+      repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(239,230,206,0.06) 24px),
+      var(--asfalto);
+    min-height:320px;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .mapa .pin{
+    text-align:center;
+  }
+  .mapa .pin .dot{
+    width:16px; height:16px;
+    background:var(--vermelho);
+    border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    margin:0 auto 10px;
+  }
+  .mapa .pin span{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:var(--areia-2);
+    letter-spacing:0.05em;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--asfalto);
+    color:var(--areia-2);
+    padding:34px 0;
+    border-top:1px solid var(--linha);
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  footer .wrap p{ font-family:'Space Mono',monospace; font-size:12px; }
+  footer .social{ display:flex; gap:20px; font-size:13px; }
+  footer .social a:hover{ color:var(--creme); }
+
+  /* ===== MOBILE NAV TOGGLE (simple hide) ===== */
+  @media (max-width:920px){
+    nav{ display:none; }
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; max-width:340px; margin:0 auto;}
+    .grid-modelos{ grid-template-columns:1fr 1fr; }
+    .grid-dif{ grid-template-columns:1fr 1fr; }
+    .grid-dep{ grid-template-columns:1fr; }
+    .financiamento .wrap{ grid-template-columns:1fr; }
+    .contato .wrap{ grid-template-columns:1fr; }
+  }
+  @media (max-width:600px){
+    .grid-modelos{ grid-template-columns:1fr; }
+    .grid-dif{ grid-template-columns:1fr; }
+    .plate-strip{ gap:24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <span class="plate">FIAT</span>
+      <div>
+        <div style="font-family:'Anton',sans-serif; font-size:15px; letter-spacing:0.02em;">SOBRAL</div>
+        <div class="place">Concessionária autorizada · CE</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <nav>
+        <ul>
+          <li><a href="#modelos">Modelos</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#financiamento">Financiamento</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="btn-cta" href="#contato">Falar no WhatsApp →</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="tag">Sobral · Ceará · Desde 1998</div>
+      <h1>O sertão<br>pede estrada.<br><span>A Fiat</span> responde.</h1>
+      <p class="lede">Da Mobi pra ir e voltar do trabalho até a Toro pra encarar a estrada da roça. Aqui em Sobral, cada carro sai da loja com revisão feita e ficha técnica sem letra miúda.</p>
+      <div class="hero-ctas">
+        <a class="btn-solid" href="#modelos">Ver modelos disponíveis</a>
+        <a class="btn-outline" href="#financiamento">Simular financiamento</a>
+      </div>
+      <div class="plate-strip">
+        <div class="item"><div class="num">27</div><div class="lbl">anos em Sobral</div></div>
+        <div class="item"><div class="num">6</div><div class="lbl">modelos em estoque</div></div>
+        <div class="item"><div class="num">48h</div><div class="lbl">para 1ª revisão</div></div>
+        <div class="item"><div class="num">4.8</div><div class="lbl">nota dos clientes</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="230" width="480" height="2" fill="#3a352c"/>
+        <g>
+          <path d="M40 210 C40 180 70 160 110 158 L150 130 C160 122 175 118 190 118 L300 118 C320 118 335 126 345 140 L365 158 C400 160 430 175 440 200 L440 214 C440 220 434 226 428 226 L400 226 C400 208 386 194 368 194 C350 194 336 208 336 226 L160 226 C160 208 146 194 128 194 C110 194 96 208 96 226 L58 226 C48 226 40 219 40 210 Z" fill="#EFE6CE" stroke="#181613" stroke-width="2"/>
+          <path d="M170 122 L192 122 L200 158 L160 158 Z" fill="#181613" opacity="0.85"/>
+          <path d="M210 122 L296 122 C312 122 324 130 332 142 L340 158 L206 158 Z" fill="#181613" opacity="0.85"/>
+          <circle cx="128" cy="226" r="28" fill="#181613"/>
+          <circle cx="128" cy="226" r="11" fill="#8a8378"/>
+          <circle cx="368" cy="226" r="28" fill="#181613"/>
+          <circle cx="368" cy="226" r="11" fill="#8a8378"/>
+          <rect x="52" y="180" width="26" height="10" rx="2" fill="#C8241E"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="estrada">
+    <div class="linha-central"></div>
+  </div>
+</section>
+
+<section class="modelos" id="modelos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A frota<br>disponível agora</h2>
+      <p>Preços e specs conforme tabela do fabricante para a região de Sobral — sujeitos a confirmação de estoque na loja.</p>
+    </div>
+    <div class="grid-modelos">
+
+      <div class="ficha">
+        <div class="ficha-top"><span class="cat">Hatch de entrada</span><span class="sel"></span></div>
+        <h3>Mobi</h3>
+        <div class="specs">
+          <div><span class="k">Motor</span><span class="v">1.0 Firefly</span></div>
+          <div><span class="k">Consumo</span><span class="v">14,8 km/l</span></div>
+          <div><span class="k">Câmbio</span><span class="v">Manual 5v</span></div>
+          <div><span class="k">Portas</span><span class="v">4</span></div>
+        </div>
+        <div class="price-row"><span class="a-partir">A partir de</span><span class="preco">R$ 74.990</span></div>
+      </div>
+
+      <div class="ficha">
+        <div class="ficha-top"><span class="cat">Hatch completo</span><span class="sel"></span></div>
+        <h3>Argo</h3>
+        <div class="specs">
+          <div><span class="k">Motor</span><span class="v">1.3 Firefly</span></div>
+          <div><span class="k">Consumo</span><span class="v">13,2 km/l</span></div>
+          <div><span class="k">Câmbio</span><span class="v">Manual 5v</span></div>
+          <div><span class="k">Portas</span><span class="v">4</span></div>
+        </div>
+        <div class="price-row"><span class="a-partir">A partir de</span><span class="preco">R$ 89.990</span></div>
+      </div>
+
+      <div class="ficha">
+        <div class="ficha-top"><span class="cat">SUV compacto</span><span class="sel"></span></div>
+        <h3>Pulse</h3>
+        <div class="specs">
+          <div><span class="k">Motor</span><span class="v">1.3 Turbo 200</span></div>
+          <div><span class="k">Consumo</span><span class="v">12,1 km/l</span></div>
+          <div><span class="k">Câmbio</span><span class="v">CVT</span></div>
+          <div><span class="k">Portas</span><span class="v">4</span></div>
+        </div>
+        <div class="price-row"><span class="a-partir">A partir de</span><span class="preco">R$ 112.990</span></div>
+      </div>
+
+      <div class="ficha">
+        <div class="ficha-top"><span class="cat">Picape compacta</span><span class="sel"></span></div>
+        <h3>Strada</h3>
+        <div class="specs">
+          <div><span class="k">Motor</span><span class="v">1.3 Firefly</span></div>
+          <div><span class="k">Carga</span><span class="v">790 kg</span></div>
+          <div><span class="k">Câmbio</span><span class="v">Manual 5v</span></div>
+          <div><span class="k">Cabine</span><span class="v">Estendida</span></div>
+        </div>
+        <div class="price-row"><span class="a-partir">A partir de</span><span class="preco">R$ 98.990</span></div>
+      </div>
+
+      <div class="ficha">
+        <div class="ficha-top"><span class="cat">SUV coupé</span><span class="sel"></span></div>
+        <h3>Fastback</h3>
+        <div class="specs">
+          <div><span class="k">Motor</span><span class="v">1.0 Turbo 200</span></div>
+          <div><span class="k">Consumo</span><span class="v">11,6 km/l</span></div>
+          <div><span class="k">Câmbio</span><span class="v">CVT</span></div>
+          <div><span class="k">Portas</span><span class="v">4</span></div>
+        </div>
+        <div class="price-row"><span class="a-partir">A partir de</span><span class="preco">R$ 129.990</span></div>
+      </div>
+
+      <div class="ficha">
+        <div class="ficha-top"><span class="cat">Picape média</span><span class="sel"></span></div>
+        <h3>Toro</h3>
+        <div class="specs">
+          <div><span class="k">Motor</span><span class="v">2.0 Diesel 4x4</span></div>
+          <div><span class="k">Carga</span><span class="v">760 kg</span></div>
+          <div><span class="k">Câmbio</span><span class="v">Automático</span></div>
+          <div><span class="k">Tração</span><span class="v">4x4</span></div>
+        </div>
+        <div class="price-row"><span class="a-partir">A partir de</span><span class="preco">R$ 179.990</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="diferenciais" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Por que comprar<br>aqui em Sobral</h2>
+      <p>Concessionária autorizada, peça original e a assistência mais perto de casa — sem precisar rodar até Fortaleza.</p>
+    </div>
+    <div class="grid-dif">
+      <div class="dif-item">
+        <div class="idx">01</div>
+        <h4>Garantia de fábrica</h4>
+        <p>3 anos de garantia Fiat em todos os modelos novos, válida em qualquer concessionária do país.</p>
+      </div>
+      <div class="dif-item">
+        <div class="idx">02</div>
+        <h4>Oficina própria</h4>
+        <p>Mecânicos certificados Stellantis e peças originais em estoque local, sem esperar peça vir de fora.</p>
+      </div>
+      <div class="dif-item">
+        <div class="idx">03</div>
+        <h4>Revisões marcadas</h4>
+        <p>Agenda pelo WhatsApp e é atendido no mesmo dia — sem fila de semana.</p>
+      </div>
+      <div class="dif-item">
+        <div class="idx">04</div>
+        <h4>Test-drive na hora</h4>
+        <p>Carro liberado pra rodar na BR-222 ou na cidade, sem agendamento prévio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="financiamento" id="financiamento">
+  <div class="wrap">
+    <div class="fin-text">
+      <div class="tag">Financiamento próprio</div>
+      <h2>Parcela que cabe no bolso de quem mora no interior</h2>
+      <ul>
+        <li>Entrada facilitada com seu carro usado na troca</li>
+        <li>Parcelas em até 60x direto com os bancos parceiros</li>
+        <li>Análise de crédito na loja, sem burocracia extra</li>
+        <li>Consórcio Fiat com contemplação por sorteio ou lance</li>
+      </ul>
+    </div>
+    <div class="fin-card">
+      <div class="tag">Simulação rápida</div>
+      <div class="big">R$ 890<span style="font-family:'Space Mono',monospace; font-size:16px;">/mês*</span></div>
+      <div class="obs">*Mobi 1.0, entrada de 20%, 48x — sujeito a análise</div>
+      <form onsubmit="event.preventDefault(); alert('Recebemos seu pedido de simulação. Nossa equipe entra em contato em breve.');">
+        <input type="text" placeholder="Seu nome" required>
+        <input type="tel" placeholder="WhatsApp com DDD" required>
+        <input type="text" placeholder="Modelo de interesse">
+        <button type="submit">Solicitar simulação →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Quem comprou<br>conta como foi</h2>
+      <p>Depoimentos de clientes de Sobral e região que fecharam negócio na loja.</p>
+    </div>
+    <div class="grid-dep">
+      <div class="dep-card">
+        <p class="quote">Troquei meu carro usado na Strada e a diferença coube no orçamento que eu tinha planejado. Atendimento sem enrolação.</p>
+        <div class="autor">Antônio F. — Sobral</div>
+      </div>
+      <div class="dep-card">
+        <p class="quote">Fiz a revisão dos 10 mil km no mesmo dia que liguei. Não precisei ir até Fortaleza como no carro antigo.</p>
+        <div class="autor">Maria do Carmo — Groaíras</div>
+      </div>
+      <div class="dep-card">
+        <p class="quote">Levei a Toro pra rodar na fazenda e o pessoal da loja ainda me explicou tudo sobre a tração 4x4 antes de eu decidir.</p>
+        <div class="autor">Raimundo N. — Massapê</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div class="contato-text">
+      <div class="tag">Visite a loja</div>
+      <h2>Vem conhecer<br>de perto</h2>
+      <div class="info-list">
+        <div class="row"><span class="k">Endereço</span><span class="v">Av. Dom José, 1450 — Centro, Sobral/CE</span></div>
+        <div class="row"><span class="k">Horário</span><span class="v">Seg a sex, 8h–18h · Sáb, 8h–13h</span></div>
+        <div class="row"><span class="k">Telefone</span><span class="v">(88) 3611-2200</span></div>
+        <div class="row"><span class="k">WhatsApp</span><span class="v">(88) 99900-1234</span></div>
+      </div>
+      <a class="btn-solid" style="display:inline-block; margin-top:30px;" href="#">Chamar no WhatsApp →</a>
+    </div>
+    <div class="mapa">
+      <div class="pin">
+        <div class="dot"></div>
+        <span>AV. DOM JOSÉ, 1450 — SOBRAL/CE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 FIAT SOBRAL — CONCESSIONÁRIA AUTORIZADA · CNPJ 00.000.000/0001-00</p>
+    <div class="social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
